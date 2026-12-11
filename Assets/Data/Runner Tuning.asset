@@ -20,5 +20,4 @@ MonoBehaviour:
   shieldSeconds: 5
   boostPrice: 15
   shieldPrice: 10
-  obstacleChance: 0.8
   visibleChunks: 4

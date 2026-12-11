@@ -4550,6 +4550,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1083890774}
   m_CullTransparentMesh: 1
+--- !u!1001 &1089396794
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2082502790}
+    m_Modifications:
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8670878738654444253, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+      propertyPath: m_Name
+      value: Trailhead
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+--- !u!1 &1089396795 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8670878738654444253, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+  m_PrefabInstance: {fileID: 1089396794}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1089396796 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1342334812914895362, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
+  m_PrefabInstance: {fileID: 1089396794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1200902937
 GameObject:
   m_ObjectHideFlags: 0
@@ -12370,12 +12437,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
   tuning: {fileID: 11400000, guid: 29266c0aa42297448b0b413e11356fea, type: 2}
   pool: {fileID: 2082502789}
-  safeChunk: {fileID: 8670878738654444253, guid: 62e6b9d155f72f44ab5a1e765de3f828, type: 3}
-  challengeChunks:
+  trailhead: {fileID: 1089396795}
+  route:
   - {fileID: 1835567326432066922, guid: 1c51e877b88c38c449287bb6daa9a7aa, type: 3}
+  - {fileID: 5374952830724399525, guid: 92406fad937578b4993c9408118c5ed5, type: 3}
   - {fileID: 961232172768421844, guid: 60bbb8e860f149947a501c0ad3fab0e8, type: 3}
+  - {fileID: 2836351366853208133, guid: 64af88ba24cdb9640b0255e2308d8162, type: 3}
   - {fileID: 6658435389848857025, guid: 9833c75bc5045784bbb611edb6d033d6, type: 3}
+  - {fileID: 2278494660570568492, guid: 3e36c7eca5cf0f7428091ab970546ac1, type: 3}
   - {fileID: 2274446781009276865, guid: 795449820cc055c40abc9b508387bfe4, type: 3}
+  - {fileID: 372025965497437138, guid: b7c9f45818473c34681833170ab4ccfd, type: 3}
 --- !u!114 &2082502789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12400,7 +12471,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1089396796}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2139696301

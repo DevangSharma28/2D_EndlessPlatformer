@@ -3,18 +3,19 @@ using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
 {
-    const float ChunkLength = 16f;
+    const float SectionLength = 16f;
+    const float RecycleDistance = 14f;
 
     [SerializeField] RunnerTuning tuning;
     [SerializeField] ObjectPooling pool;
-    [SerializeField] GameObject safeChunk;
-    [SerializeField] GameObject[] challengeChunks;
+    [SerializeField] GameObject trailhead;
+    [SerializeField] GameObject[] route;
 
-    readonly Queue<Chunk> chunks = new();
-    float nextChunkX;
-    GameObject previousChunk;
+    readonly Queue<Section> sections = new();
+    float nextSectionX;
+    int nextSection;
 
-    struct Chunk
+    struct Section
     {
         public GameObject prefab;
         public GameObject instance;
@@ -22,51 +23,56 @@ public class LevelGenerator : MonoBehaviour
 
     void Awake()
     {
-        pool.Warm(safeChunk, tuning.visibleChunks + 1);
-        foreach (GameObject prefab in challengeChunks)
-            pool.Warm(prefab, (tuning.visibleChunks + 1) / 2);
+        int copies = Mathf.CeilToInt((float)tuning.visibleChunks / route.Length);
+        foreach (GameObject prefab in route)
+            pool.Warm(prefab, copies);
     }
 
     public void ResetLevel()
     {
-        while (chunks.Count > 0)
+        while (sections.Count > 0)
             ReturnFirst();
 
-        nextChunkX = -ChunkLength / 2f;
-        previousChunk = safeChunk;
-        AddChunk(safeChunk);
+        trailhead.SetActive(true);
+        pool.ResetCoins(trailhead);
+        nextSectionX = trailhead.transform.position.x + SectionLength;
+        nextSection = 0;
         for (int i = 1; i < tuning.visibleChunks; i++)
-            AddChunk(ChooseChunk());
+            AddNextSection();
     }
 
     public void Follow(float playerX)
     {
-        while (playerX > chunks.Peek().instance.transform.position.x + ChunkLength + 14f)
+        if (trailhead.activeSelf && IsBehindPlayer(trailhead, playerX))
+        {
+            trailhead.SetActive(false);
+            AddNextSection();
+        }
+
+        while (IsBehindPlayer(sections.Peek().instance, playerX))
         {
             ReturnFirst();
-            AddChunk(ChooseChunk());
+            AddNextSection();
         }
     }
 
-    GameObject ChooseChunk()
+    bool IsBehindPlayer(GameObject section, float playerX)
     {
-        if (previousChunk != safeChunk || Random.value >= tuning.obstacleChance)
-            return safeChunk;
-
-        return challengeChunks[Random.Range(0, challengeChunks.Length)];
+        return playerX > section.transform.position.x + SectionLength + RecycleDistance;
     }
 
-    void AddChunk(GameObject prefab)
+    void AddNextSection()
     {
-        GameObject instance = pool.Take(prefab, new Vector3(nextChunkX, 0f, 0f));
-        chunks.Enqueue(new Chunk { prefab = prefab, instance = instance });
-        nextChunkX += ChunkLength;
-        previousChunk = prefab;
+        GameObject prefab = route[nextSection];
+        GameObject instance = pool.Take(prefab, new Vector3(nextSectionX, 0f, 0f));
+        sections.Enqueue(new Section { prefab = prefab, instance = instance });
+        nextSectionX += SectionLength;
+        nextSection = (nextSection + 1) % route.Length;
     }
 
     void ReturnFirst()
     {
-        Chunk chunk = chunks.Dequeue();
-        pool.Return(chunk.prefab, chunk.instance);
+        Section section = sections.Dequeue();
+        pool.Return(section.prefab, section.instance);
     }
 }

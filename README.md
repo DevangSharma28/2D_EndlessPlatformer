@@ -20,9 +20,9 @@ For Android, install Unity's **Android Build Support**, including its SDK, NDK, 
 
 ## What is included
 
-- Endless terrain with pits, spikes, hanging spikes, and a platform you can land on from above.
+- A hand-built trail through a creek, a ridge, a fern hollow, and an orchard. Follow the coins and look for Jump and Slide signs.
 - Coin collection, a shop, Boost and Shield, and separate earned and purchased balances.
 - Free sandbox coin bundles with no billing. Local leaderboards count gameplay coins only.
 - A pause screen, run results, and saved music, sound, and haptics settings.
 
-Open `Assets/Data/Runner Tuning.asset` to adjust movement, power costs and durations, and how often challenge sections appear. See [DesignDoc.md](DesignDoc.md) for the game structure and [AssetsUsed.md](AssetsUsed.md) for credits.
+Open `Assets/Prefabs/Map` to paint a stretch of the trail. The route order is on **Endless Level** in `MainScene`. Open `Assets/Data/Runner Tuning.asset` to adjust movement and powers. See [DesignDoc.md](DesignDoc.md) for the game structure and [AssetsUsed.md](AssetsUsed.md) for credits.

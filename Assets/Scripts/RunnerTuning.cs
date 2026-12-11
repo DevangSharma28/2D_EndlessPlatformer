@@ -16,6 +16,5 @@ public class RunnerTuning : ScriptableObject
     public int shieldPrice = 10;
 
     [Header("Level")]
-    [Range(0, 1)] public float obstacleChance = 0.8f;
     [Range(4, 8)] public int visibleChunks = 4;
 }

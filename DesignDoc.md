@@ -6,14 +6,18 @@
 - Pits are **2 metres** wide. The run ends below the fall line. Ground and hanging spikes end the run unless Shield is active.
 - Players can land on top of a hanging platform. Contact with a side or underside ends the run. A shield protects against spikes, while pits and unsafe platform contact remain fatal.
 - Boost triples movement speed for **3 seconds** and costs **15 coins**. Shield lasts **5 seconds** and costs **10 coins**. The player starts with one of each, and only one can be active at a time.
-- A safe stretch follows each challenge. Each challenge uses one of the authored chunk prefabs, so a jump or slide can be checked visually in the editor. Coin placement suggests the route through the challenge.
+- The trail opens at the Trailhead and loops through Creek Crossing, Bluebell Bank, Ridge Spikes, Fern Hollow, Thorn Arch, Red Orchard, Old Watchpost, and Home Trail. A quiet stretch follows each challenge. Signs and coin paths give players time to read the terrain.
+
+## Editing the trail
+
+Open a section prefab in `Assets/Prefabs/Map`. **Ground**, **Scenery**, and **Details** are editable Tilemaps painted with the original tilesheet. Move the objects under **Collision**, **Obstacles**, or **Coins** when you change the playable route. Each section covers 16 metres and meets its neighbours at ground level. Reorder the route on **Endless Level** in `MainScene`.
 
 ## Project layout
 
 | Folder | What to edit |
 | --- | --- |
 | `Scripts` | Small components for gameplay, UI, and progress |
-| `Prefabs` | Player, obstacles, coins, and level chunks |
+| `Prefabs` | Player, obstacles, coins, and the handcrafted map sections |
 | `UI` | Shared button prefab |
 | `Audio` | Music loop and short sound effects |
 | `Art` | Sprites, background, and particle art |
@@ -23,7 +27,7 @@
 | --- | --- |
 | `GameManager` | Moves between menu, run, pause, and results. Tracks the current run and calls the other systems. |
 | `PlayerController` | Auto-run, jump, slide, and 2D collision handling. |
-| `LevelGenerator` and `ObjectPooling` | Place authored chunks ahead of the player and reuse chunks behind the camera. |
+| `LevelGenerator` and `ObjectPooling` | Follow the route in Inspector order and reuse sections once they leave the camera. |
 | `PowerSystem` | Selects and times Boost or Shield. |
 | `Progress` | Saves the wallet, power count, settings, and aggregate run records in local PlayerPrefs. |
 | `GameUI` and `GameFeedback` | Update screens, sound, particles, and mobile hit vibration. |
@@ -34,4 +38,4 @@ Gameplay coins enter the earned wallet when the run ends. Ending a paused run al
 
 ## Android performance
 
-The game targets 30 FPS. It reuses level chunks and a capped particle system, disables chunks that leave the play area, and refreshes HUD text when its values change. The Android targets are a build below 50 MB and runtime memory below 500 MB on a 3–4 GB device. Device frame timing and peak memory need measurement on that hardware.
+The game targets 30 FPS. It reuses map sections and a capped particle system, and refreshes HUD text when its values change. The Android targets are a build below 50 MB and runtime memory below 500 MB on a 3–4 GB device. Device frame timing and peak memory need measurement on that hardware.

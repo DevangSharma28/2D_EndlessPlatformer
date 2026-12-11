@@ -7,31 +7,37 @@ public class ObjectPooling : MonoBehaviour
 
     public void Warm(GameObject prefab, int count)
     {
-        var instances = new Stack<GameObject>(count);
+        if (!available.TryGetValue(prefab, out Stack<GameObject> instances))
+        {
+            instances = new Stack<GameObject>(count);
+            available.Add(prefab, instances);
+        }
         for (int i = 0; i < count; i++)
         {
             GameObject instance = Instantiate(prefab, transform);
             instance.SetActive(false);
             instances.Push(instance);
         }
-        available.Add(prefab, instances);
     }
 
     public GameObject Take(GameObject prefab, Vector3 position)
     {
         GameObject instance = available[prefab].Pop();
         instance.transform.position = position;
-
-        // Collected coins are disabled until their chunk is used again.
-        Transform coins = instance.transform.Find("Coins");
-        if (coins != null)
-        {
-            for (int i = 0; i < coins.childCount; i++)
-                coins.GetChild(i).gameObject.SetActive(true);
-        }
-
+        ResetCoins(instance);
         instance.SetActive(true);
         return instance;
+    }
+
+    public void ResetCoins(GameObject section)
+    {
+        // Collected coins are disabled until their chunk is used again.
+        Transform coins = section.transform.Find("Coins");
+        if (coins == null)
+            return;
+
+        for (int i = 0; i < coins.childCount; i++)
+            coins.GetChild(i).gameObject.SetActive(true);
     }
 
     public void Return(GameObject prefab, GameObject instance)
